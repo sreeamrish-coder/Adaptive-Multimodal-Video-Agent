@@ -1,0 +1,33 @@
+
+project:
+  name: Adaptive Multimodal Video Agent
+  version: 1.0
+
+dataset:
+  name: UCF101
+  video_directory: data/raw/videos
+  frame_directory: data/processed/frames
+  audio_directory: data/processed/audio
+  metadata_file: data/splits/video_metadata.csv
+
+  supported_extensions:
+    - .avi
+    - .mp4
+    - .mov
+    - .mkv
+
+preprocessing:
+  target_fps: 1
+  image_width: 224
+  image_height: 224
+  audio_sample_rate: 16000
+  audio_channels: 1
+
+splitting:
+  train_ratio: 0.70
+  validation_ratio: 0.15
+  test_ratio: 0.15
+  random_seed: 42
+
+limits:
+  max_frames_per_video: 300
